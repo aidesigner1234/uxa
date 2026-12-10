@@ -113,7 +113,7 @@ main { flex: 1; }
 }
 .timeline li:last-child .step-dot { background: var(--accent); color: #fff; }
 .timeline strong { display: block; font-size: 1.05rem; }
-.timeline span { color: var(--ink-2); font-size: 0.88rem; }
+.timeline .desc { color: var(--ink-2); font-size: 0.88rem; }
 
 /* ---------- 에이전트 상세(준비 중) ---------- */
 .page-head { padding: 88px 0 32px; }
@@ -136,6 +136,8 @@ main { flex: 1; }
 
 /* ---------- 반응형 ---------- */
 @media (max-width: 960px) {
+  .nav .wrap { flex-direction: column; align-items: flex-start; height: auto; padding-top: 12px; padding-bottom: 8px; gap: 6px; }
+  .nav nav { width: 100%; }
   .agents { flex-direction: column; }
   .flow-arrow { flex-basis: 28px; transform: rotate(90deg); }
   .timeline { grid-template-columns: 1fr; gap: 28px; }
@@ -146,8 +148,8 @@ main { flex: 1; }
   .timeline strong { align-self: end; }
 }
 @media (max-width: 720px) {
-  .nav .wrap { flex-direction: column; align-items: flex-start; height: auto; padding-top: 12px; padding-bottom: 8px; gap: 6px; }
-  .nav-links { width: 100%; }
+  .nav-links { flex-wrap: wrap; gap: 2px; }
+  .nav-links a { padding: 6px 10px; font-size: 0.86rem; }
   .logo small { display: none; }
   .section { padding: 64px 0; }
   .hero { padding: 80px 0 64px; }
