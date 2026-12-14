@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>회원가입 — UXA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/auth.css">
+<script type="module" src="js/signup.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="UXA 홈"><span class="logo-mark">UX</span>UXA <small>UX Agents</small></a>
+    <nav aria-label="에이전트 메뉴">
+      <ul class="nav-links">
+        <li><a href="guide.html">인터뷰 가이드 설계</a></li>
+        <li><a href="simulator.html">페르소나 인터뷰 시뮬레이터</a></li>
+        <li><a href="persona.html">페르소나 생성</a></li>
+        <li><a href="journey.html">저니맵 생성</a></li>
+        <li><a href="scenario.html">시나리오 보드 생성</a></li>
+        <li><a href="mypage.html">마이페이지</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="auth">
+  <h1>회원가입</h1>
+  <p class="auth-lead">이메일로 UXA 계정을 만듭니다.</p>
+
+  <!-- method="post": 스크립트가 동작하지 않아도 비밀번호가 주소창에 남지 않게 한다 -->
+  <form id="signup" class="auth-form" method="post" action="/api/signup" novalidate>
+    <div class="field">
+      <label for="email">이메일</label>
+      <input id="email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required aria-describedby="email-error">
+      <p class="field-error" id="email-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="password">비밀번호</label>
+      <input id="password" name="password" type="password" autocomplete="new-password" required aria-describedby="password-rules password-error">
+      <ul class="rules" id="password-rules">
+        <li data-rule="length">8자 이상<span class="sr-only"></span></li>
+        <li data-rule="letter">영문 포함<span class="sr-only"></span></li>
+        <li data-rule="digit">숫자 포함<span class="sr-only"></span></li>
+      </ul>
+      <p class="field-error" id="password-error"></p>
+    </div>
+
+    <div class="field">
+      <label for="passwordConfirm">비밀번호 확인</label>
+      <input id="passwordConfirm" name="passwordConfirm" type="password" autocomplete="new-password" required aria-describedby="passwordConfirm-error">
+      <p class="field-error" id="passwordConfirm-error" aria-live="polite"></p>
+    </div>
+
+    <div class="field">
+      <label for="displayName">표시 이름</label>
+      <input id="displayName" name="displayName" type="text" autocomplete="nickname" required aria-describedby="displayName-hint displayName-error">
+      <p class="field-hint" id="displayName-hint">리서처 이름 또는 닉네임 (30자까지)</p>
+      <p class="field-error" id="displayName-error"></p>
+    </div>
+
+    <div class="field">
+      <label class="check"><input id="agree" name="agree" type="checkbox" required aria-describedby="agree-error"> 서비스 이용 및 개인정보 처리 안내에 동의합니다 (필수)</label>
+      <!-- 내용을 바꾸면 uxa-web-worker/src/index.js의 TERMS_VERSION도 바꾼다 -->
+      <details class="terms">
+        <summary>안내 내용 보기</summary>
+        <dl>
+          <dt>모으는 정보</dt><dd>이메일, 비밀번호, 표시 이름, 직접 저장한 인터뷰 가이드. 비밀번호는 원래 값을 알아볼 수 없는 형태로만 저장합니다.</dd>
+          <dt>쓰는 목적</dt><dd>회원 확인과 로그인 유지, UXA 서비스 제공</dd>
+          <dt>보관 기간</dt><dd>회원 탈퇴 또는 서비스 종료 때까지</dd>
+          <dt>접속 주소(IP)</dt><dd>반복되는 가입·로그인 시도를 막는 데만 쓰며, 1시간이 지난 기록은 다음 가입·로그인 때 지웁니다.</dd>
+          <dt>동의하지 않을 권리</dt><dd>동의하지 않을 수 있지만, 그 경우 가입할 수 없습니다.</dd>
+        </dl>
+      </details>
+      <p class="field-error" id="agree-error"></p>
+    </div>
+
+    <p class="form-error" id="form-error" role="alert" hidden></p>
+    <button class="btn auth-submit" type="submit">가입하기</button>
+  </form>
+  <p class="auth-alt">이미 계정이 있나요? <a id="to-login" href="login.html">로그인</a></p>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span><strong>UXA</strong> · UX Agents</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+</body>
+</html>

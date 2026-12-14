@@ -6,6 +6,9 @@
 <title>인터뷰 가이드 설계 — UXA</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/ask.css">
+<script type="module" src="js/guide.js"></script>
 </head>
 <body>
 <header class="nav">
@@ -18,28 +21,102 @@
         <li><a href="persona.html">페르소나 생성</a></li>
         <li><a href="journey.html">저니맵 생성</a></li>
         <li><a href="scenario.html">시나리오 보드 생성</a></li>
+        <li><a href="mypage.html">마이페이지</a></li>
       </ul>
     </nav>
   </div>
 </header>
 <main>
-<section class="page-head">
-  <div class="wrap">
-    <span class="agent-num">1</span>
-    <h1>인터뷰 가이드 설계</h1>
-    <p>리서치 목표를 받아 흐름이 자연스러운 인터뷰 질문지를 설계합니다.</p>
+<div class="top">
+  <h1>인터뷰 가이드 설계</h1>
+  <p>몇 가지만 적으면 반구조화 1:1 인터뷰 가이드 초안을 만들어 드려요.</p>
+  <span class="sp"></span>
+  <span class="conn"><span class="dot" id="dot"></span><span id="connT">예시 모드</span></span>
+  <button type="button" class="btn" id="openSet">연결 상태</button>
+</div>
+<dialog id="set" aria-labelledby="setT">
+  <div class="dlg">
+    <button type="button" class="close" id="closeSet" aria-label="닫기">×</button>
+    <h2 id="setT">AI 연결 상태</h2>
+    <p class="lede" style="margin:0">이 화면은 UXA API 서버(Cloudflare Worker)를 거쳐 OpenAI를 불러요. API 키는 서버에만 있고, 이 브라우저에는 저장하지 않아요.</p>
+    <div class="keybox"><span>서버</span><code id="srv"></code></div>
+    <div class="keybox" style="margin-top:0"><span>OpenAI</span><code id="stat">확인 전</code></div>
+    <div class="btns">
+      <button type="button" class="btn pri" id="testKey">연결 테스트</button>
+    </div>
+    <div class="res" id="res" role="status"></div>
+    <p class="fine">모델: <b id="modelT"></b> (입력 100만 토큰당 $0.1, 출력 $0.5). 가이드 1개에 대략 1센트 미만이에요.<br>서버는 허용한 주소에서 온 요청만 받아요. 연결되지 않으면 예시 가이드를 만들어요.</p>
   </div>
-</section>
-<section>
-  <div class="wrap">
-    <div class="notice">
-      <div class="notice-icon" aria-hidden="true">🛠️</div>
-      <h2>준비 중입니다</h2>
-      <p>이 에이전트는 곧 열립니다. 조금만 기다려 주세요.</p>
-      <a class="back" href="index.html">← UXA 홈으로</a>
+</dialog>
+<div class="ig">
+<form id="f" autocomplete="off">
+  <div class="f">
+    <label for="topic">연구 주제와 배경</label>
+    <input type="text" id="topic" placeholder="예: 1인 가구의 장보기 앱 사용 경험">
+    <textarea id="bg" rows="3" style="margin-top:8px" placeholder="예: 재구매율이 석 달째 떨어지고 장바구니 이탈이 늘고 있음. 다음 분기 개편 방향을 정하기 전에 실제 장보기 행동을 이해하고 싶음."></textarea>
+  </div>
+  <div class="f">
+    <label for="rqs">알고 싶은 것 <span class="hint">연구 질문 2~3개, 한 줄에 하나. 비워 두면 AI가 제안해요.</span></label>
+    <textarea id="rqs" rows="3" placeholder="예: 1인 가구는 장보기 앱에서 무엇을 언제, 어떤 계기로 사는가?&#10;장바구니에 담고도 결제하지 않는 순간에 무슨 일이 일어나는가?"></textarea>
+  </div>
+  <div class="f">
+    <label for="target">인터뷰 대상</label>
+    <input type="text" id="target" placeholder="예: 최근 3개월 장보기 앱을 월 2회 이상 쓴 20~30대 1인 가구 직장인">
+  </div>
+  <div class="f">
+    <span class="lab" id="l-kind">인터뷰 성격</span>
+    <div class="seg" role="radiogroup" aria-labelledby="l-kind">
+      <label><input type="radio" name="kind" id="k-exp" value="exp" checked><span>탐색형<small>문제를 넓게 찾기</small></span></label>
+      <label><input type="radio" name="kind" id="k-val" value="val"><span>검증형<small>가설 근거 확인</small></span></label>
     </div>
   </div>
-</section>
+  <div class="row2 f">
+    <div>
+      <span class="lab" id="l-dur">세션 시간</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-dur">
+        <label><input type="radio" name="dur" id="d-45" value="45"><span>45분</span></label>
+        <label><input type="radio" name="dur" id="d-60" value="60" checked><span>60분</span></label>
+      </div>
+    </div>
+    <div>
+      <span class="lab" id="l-mode">진행 방식</span>
+      <div class="seg" role="radiogroup" aria-labelledby="l-mode">
+        <label><input type="radio" name="mode" id="m-off" value="off"><span>대면</span></label>
+        <label><input type="radio" name="mode" id="m-on" value="on" checked><span>원격</span></label>
+      </div>
+    </div>
+  </div>
+  <button type="submit" class="go">가이드 생성</button>
+  <p class="note" id="modeNote">아직 AI는 연결되어 있지 않아요. 빈 칸은 흐린 예시 문구로 채워 예시 가이드를 만들어요.</p>
+  <button type="button" class="reset" id="reset">입력 모두 지우기</button>
+</form>
+<div id="out">
+  <div class="empty">
+    <h2>가이드가 여기에 나와요</h2>
+    <p style="margin:0">왼쪽을 채우고 <b>가이드 생성</b>을 누르세요. 아무것도 쓰지 않고 눌러도 예시 가이드를 볼 수 있어요.</p>
+    <ol>
+      <li>연구 질문 2~3개</li>
+      <li>세션 흐름과 시간 배분</li>
+      <li>주제 블록별 메인 질문과 꼬리 질문</li>
+      <li>진행자 체크리스트 (사전 · 진행 중 · 사후)</li>
+      <li>동의·녹음 안내 문구와 서면 동의서 항목</li>
+    </ol>
+  </div>
+</div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<dialog id="saveDlg" aria-labelledby="saveT">
+  <form class="dlg" id="saveForm" novalidate>
+    <h2 id="saveT">마이페이지에 저장</h2>
+    <p class="lede" id="saveLead" style="margin:0 0 16px"></p>
+    <label class="lab" for="saveTitle">가이드 제목</label>
+    <input type="text" id="saveTitle" autocomplete="off" aria-describedby="saveErr">
+    <p class="saveerr" id="saveErr" role="alert" hidden></p>
+    <div class="btns" id="memberBtns"><button class="btn pri" id="overwrite" value="overwrite">덮어쓰기</button><button class="btn" id="saveNew" value="new">저장</button></div>
+    <div class="btns" id="guestBtns"><button class="btn pri" value="login">로그인하고 저장</button><button class="btn" value="signup">회원가입하고 저장</button></div>
+    <button type="button" class="reset" id="saveCancel">취소</button>
+  </form>
+</dialog>
 </main>
 <footer class="footer">
   <div class="wrap">

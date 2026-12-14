@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>인터뷰 세션 — UXA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ask.css">
+<link rel="stylesheet" href="css/mypage.css">
+<link rel="stylesheet" href="css/session.css">
+<script type="module" src="js/session.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="UXA 홈"><span class="logo-mark">UX</span>UXA <small>UX Agents</small></a>
+    <nav aria-label="에이전트 메뉴">
+      <ul class="nav-links">
+        <li><a href="guide.html">인터뷰 가이드 설계</a></li>
+        <li><a href="simulator.html">페르소나 인터뷰 시뮬레이터</a></li>
+        <li><a href="persona.html">페르소나 생성</a></li>
+        <li><a href="journey.html">저니맵 생성</a></li>
+        <li><a href="scenario.html">시나리오 보드 생성</a></li>
+        <li><a href="mypage.html">마이페이지</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="my wrap">
+  <p class="crumb" id="crumb" hidden><a href="mypage.html#sessions">← 내 인터뷰 세션</a></p>
+  <p class="my-error" id="error" role="alert" hidden></p>
+  <div class="blank" id="denied" hidden>
+    <h1>볼 수 없는 세션입니다</h1>
+    <p>삭제되었거나 다른 계정에서 만든 세션이에요.</p>
+    <a class="btn" href="mypage.html#sessions">내 인터뷰 세션으로</a>
+  </div>
+
+  <!-- 세션 상세 -->
+  <div id="overview" hidden>
+    <div class="my-head">
+      <div><p class="code" id="code"></p><h1 id="title"></h1></div>
+      <button type="button" class="my-btn" id="export-all">전체 기록 내려받기</button>
+    </div>
+    <dl class="facts" id="facts"></dl>
+    <div class="link-box">
+      <label for="link">참가자 링크</label>
+      <div class="link-row">
+        <input id="link" readonly>
+        <button type="button" class="my-btn open" id="copy">링크 복사</button>
+        <button type="button" class="my-btn" id="toggle-link"></button>
+      </div>
+      <p id="link-state"></p>
+    </div>
+
+    <section class="part" aria-labelledby="people-title">
+      <h2 id="people-title">참가자</h2>
+      <p class="empty" id="no-people" hidden>아직 참가자가 없어요. 위 링크를 참가자에게 보내 주세요.</p>
+      <div class="table-wrap" id="people-wrap">
+        <table class="people">
+          <thead><tr><th scope="col">코드</th><th scope="col">상태</th><th scope="col">시작</th><th scope="col">종료</th><th scope="col">소요 시간</th><th scope="col">발화 수</th></tr></thead>
+          <tbody id="people"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="part" aria-labelledby="debrief-title">
+      <h2 id="debrief-title">디브리핑</h2>
+      <p class="part-note" id="debrief-note"></p>
+      <div class="part-actions">
+        <a class="my-btn open" id="open-debrief" hidden></a>
+        <button type="button" class="my-btn" id="make-debrief">디브리핑 초안 만들기</button>
+      </div>
+      <p class="wait" id="debrief-wait" role="status" hidden>완료된 참가자의 전사를 읽고 있어요. 1~2분 걸릴 수 있으니 이 화면을 열어 두세요.</p>
+    </section>
+  </div>
+
+  <!-- 전사 -->
+  <div id="transcript" hidden>
+    <p class="crumb"><a href="#" class="to-overview">← 세션으로</a></p>
+    <div class="my-head">
+      <h1 id="transcript-title"></h1>
+      <button type="button" class="my-btn" id="export-one">기록 노트 내려받기</button>
+    </div>
+    <p class="part-note">개인을 특정할 수 있는 말은 자동으로 가렸어요. 가린 곳을 누르면 풀리고, 글을 끌어서 고르면 더 가릴 수 있어요. 자동 가리기는 놓치는 곳이 있을 수 있으니 공유하기 전에 확인해 주세요.</p>
+    <ol class="lines" id="lines"></ol>
+  </div>
+
+  <!-- 디브리핑 -->
+  <div id="debrief" hidden>
+    <p class="crumb"><a href="#" class="to-overview">← 세션으로</a></p>
+    <div class="draft-mark" id="draft-mark"><strong>초안</strong><span>AI가 쓴 글이에요. 근거 발화를 확인하고 고친 뒤 확정해 주세요.</span></div>
+    <div class="my-head">
+      <div><p class="code" id="debrief-code"></p><h1 id="debrief-name"></h1></div>
+      <div class="guide-actions">
+        <button type="button" class="my-btn" id="download-debrief">마크다운 내려받기</button>
+        <button type="button" class="my-btn" id="edit-debrief">다시 고치기</button>
+        <button type="button" class="my-btn open" id="confirm-debrief">확정</button>
+      </div>
+    </div>
+    <p class="part-note" id="debrief-people"></p>
+    <p class="save-state" id="save-state" role="status"></p>
+    <div id="debrief-body"></div>
+  </div>
+</main>
+<button type="button" class="my-btn open" id="hide-more" hidden>고른 글 가리기</button>
+<div class="my-live" id="live" role="status"></div>
+<footer class="footer">
+  <div class="wrap">
+    <span><strong>UXA</strong> · UX Agents</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+</body>
+</html>

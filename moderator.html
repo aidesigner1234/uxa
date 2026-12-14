@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 인터뷰 모더레이터 — UXA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/mypage.css">
+<link rel="stylesheet" href="css/session.css">
+<script type="module" src="js/moderator.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="UXA 홈"><span class="logo-mark">UX</span>UXA <small>UX Agents</small></a>
+    <nav aria-label="에이전트 메뉴">
+      <ul class="nav-links">
+        <li><a href="guide.html">인터뷰 가이드 설계</a></li>
+        <li><a href="simulator.html">페르소나 인터뷰 시뮬레이터</a></li>
+        <li><a href="persona.html">페르소나 생성</a></li>
+        <li><a href="journey.html">저니맵 생성</a></li>
+        <li><a href="scenario.html">시나리오 보드 생성</a></li>
+        <li><a href="mypage.html">마이페이지</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="my wrap">
+  <h1 class="page-title">AI 인터뷰 모더레이터</h1>
+  <p class="part-note">저장한 가이드로 세션을 만들고 링크를 보내면, AI가 참가자와 1:1로 인터뷰해요.</p>
+  <p class="my-error" id="error" role="alert" hidden></p>
+  <form class="form" id="form" hidden>
+    <label>인터뷰 가이드<select id="guide"></select><small>세션을 만들 때의 내용으로 진행해요. 나중에 가이드를 고쳐도 이 세션은 바뀌지 않아요.</small></label>
+    <label>세션 이름<input id="title" maxlength="100" autocomplete="off" placeholder="예: 장보기 인터뷰 1차"></label>
+    <label>리워드 안내 (선택)<input id="reward" maxlength="200" autocomplete="off" placeholder="예: 커피 쿠폰 1만 원을 일주일 안에 보내 드려요"><small>시작 화면과 마무리 인사에서 참가자에게 그대로 알려요.</small></label>
+    <button class="btn" id="create">세션 만들기</button>
+  </form>
+  <div class="blank" id="no-guides" hidden>
+    <h2>저장한 가이드가 없습니다</h2>
+    <p>세션을 만들려면 먼저 인터뷰 가이드를 만들어 마이페이지에 저장해 주세요.</p>
+    <a class="btn" href="guide.html">인터뷰 가이드 만들기</a>
+  </div>
+</main>
+<footer class="footer">
+  <div class="wrap">
+    <span><strong>UXA</strong> · UX Agents</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+</body>
+</html>

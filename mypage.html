@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이페이지 — UXA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ask.css">
+<link rel="stylesheet" href="css/mypage.css">
+<script type="module" src="js/mypage.js"></script>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="UXA 홈"><span class="logo-mark">UX</span>UXA <small>UX Agents</small></a>
+    <nav aria-label="에이전트 메뉴">
+      <ul class="nav-links">
+        <li><a href="guide.html">인터뷰 가이드 설계</a></li>
+        <li><a href="simulator.html">페르소나 인터뷰 시뮬레이터</a></li>
+        <li><a href="persona.html">페르소나 생성</a></li>
+        <li><a href="journey.html">저니맵 생성</a></li>
+        <li><a href="scenario.html">시나리오 보드 생성</a></li>
+        <li><a href="mypage.html" aria-current="page">마이페이지</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main class="my wrap" id="my" hidden>
+  <div class="my-head">
+    <div>
+      <h1 id="name"></h1>
+      <p id="email"></p>
+    </div>
+    <button type="button" class="my-btn" id="logout">로그아웃</button>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="내 작업">
+    <button type="button" role="tab" id="tab-guides" aria-controls="panel-guides">내 인터뷰 가이드</button>
+    <button type="button" role="tab" id="tab-sessions" aria-controls="panel-sessions">내 인터뷰 세션</button>
+    <button type="button" role="tab" id="tab-debriefs" aria-controls="panel-debriefs">내 디브리핑</button>
+  </div>
+
+  <p class="my-error" id="error" role="alert" hidden></p>
+  <section role="tabpanel" id="panel-guides" aria-labelledby="tab-guides" tabindex="0">
+    <ul class="guide-list" id="guides"></ul>
+    <div class="blank" id="no-guides" hidden>
+      <svg viewBox="0 0 120 96" aria-hidden="true"><rect x="26" y="8" width="68" height="84" rx="8"/><path d="M40 28h26M40 44h40M40 56h40M40 68h24"/><circle class="dot" cx="92" cy="78" r="14"/><path class="plus" d="M92 72v12M86 78h12"/></svg>
+      <h2>아직 저장한 가이드가 없습니다</h2>
+      <p>연구 주제를 적어 인터뷰 가이드를 만들고, 결과 화면에서 ‘마이페이지에 저장’을 눌러 보세요.</p>
+      <a class="btn" href="guide.html">인터뷰 가이드 만들기</a>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-sessions" aria-labelledby="tab-sessions" tabindex="0" hidden>
+    <p class="panel-action" id="new-session" hidden><a class="my-btn" href="moderator.html">새 세션 만들기</a></p>
+    <ul class="guide-list" id="sessions"></ul>
+    <div class="blank" id="no-sessions" hidden>
+      <svg viewBox="0 0 120 96" aria-hidden="true"><path d="M20 14h56a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H42L28 66V54h-8a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z"/><path d="M28 28h40M28 40h24"/><path class="fill" d="M62 62h38a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8v8l-10-8H62a8 8 0 0 1-8-8v-8a8 8 0 0 1 8-8z"/></svg>
+      <h2>아직 세션이 없습니다</h2>
+      <p>AI 인터뷰 모더레이터에서 가이드를 불러와 세션을 만들어 보세요.</p>
+      <a class="btn" href="moderator.html">AI 인터뷰 모더레이터 열기</a>
+    </div>
+  </section>
+
+  <section role="tabpanel" id="panel-debriefs" aria-labelledby="tab-debriefs" tabindex="0" hidden>
+    <ul class="guide-list" id="debriefs"></ul>
+    <div class="blank" id="no-debriefs" hidden>
+      <h2>아직 확정한 디브리핑이 없습니다</h2>
+      <p>인터뷰를 마친 참가자가 있는 세션에서 ‘디브리핑 초안 만들기’를 눌러 보세요.</p>
+    </div>
+  </section>
+</main>
+<div class="my-live" id="live" role="status"></div>
+<dialog class="ask" id="rename" aria-labelledby="rename-label">
+  <form method="dialog">
+    <label id="rename-label" for="rename-title">가이드 이름 바꾸기</label>
+    <input type="text" id="rename-title" autocomplete="off" aria-describedby="rename-error">
+    <p class="rename-error" id="rename-error" role="alert"></p>
+    <div class="ask-btns"><button type="button" id="rename-cancel">취소</button><button class="rename-ok" id="rename-ok">바꾸기</button></div>
+  </form>
+</dialog>
+<footer class="footer">
+  <div class="wrap">
+    <span><strong>UXA</strong> · UX Agents</span>
+    <span>© 2026</span>
+  </div>
+</footer>
+</body>
+</html>

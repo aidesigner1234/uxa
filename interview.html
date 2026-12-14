@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>인터뷰 — UXA</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ask.css">
+<link rel="stylesheet" href="css/interview.css">
+<script type="module" src="js/interview.js"></script>
+</head>
+<body>
+<main class="intro" id="message" hidden>
+  <h1 id="message-title"></h1>
+  <p id="message-text"></p>
+  <button type="button" class="btn" id="message-retry" hidden>다시 시도</button>
+</main>
+
+<main class="intro" id="intro" hidden>
+  <p class="intro-topic">인터뷰에 와 주셔서 감사합니다</p>
+  <h1 id="topic"></h1>
+  <p class="intro-time" id="minutes"></p>
+
+  <ul class="notes">
+    <li><strong>AI가 진행해요.</strong> 사람이 아니라 AI 모더레이터가 질문합니다. 사람과 이야기하고 싶으시면 인터뷰를 안내한 담당자에게 알려 주세요.</li>
+    <li><strong>정답은 없어요.</strong> 답하기 싫은 질문은 넘어가도 되고, 언제든 쉬거나 그만둘 수 있어요.</li>
+    <li><strong>대화는 글로 저장돼요.</strong> 리서치 분석에만 쓰고, 목소리 녹음은 저장하지 않아요. 말씀하신 내용은 AI가 답하도록 OpenAI로 전송됩니다.</li>
+    <li><strong>이름이나 연락처는 묻지 않아요.</strong> 말씀하지 않으셔도 되고, 빼고 싶은 이야기는 “이건 빼 주세요”라고 하시면 분석에서 제외해요.</li>
+    <li><strong>마음이 바뀌면 지울 수 있어요.</strong> ‘그만하기’에서 참여를 철회하면 대화와 동의 기록이 지워져요.</li>
+    <li id="reward-note" hidden></li>
+  </ul>
+
+  <form id="start-form">
+    <fieldset class="modes">
+      <legend>어떻게 이야기할까요?</legend>
+      <label><input type="radio" name="mode" value="voice" checked><span><strong>음성</strong>통화하듯 말로 해요. 마이크가 필요해요.</span></label>
+      <label><input type="radio" name="mode" value="text"><span><strong>글</strong>채팅으로 답해요.</span></label>
+    </fieldset>
+    <label class="agree"><input type="checkbox" id="agree"> 위 내용을 확인했고 인터뷰 참여에 동의해요</label>
+    <p class="problem" id="start-error" role="alert" hidden></p>
+    <button class="btn wide" id="start">인터뷰 시작</button>
+  </form>
+</main>
+
+<div class="room" id="room" hidden>
+  <header class="bar">
+    <div class="status">
+      <div class="steps"><span id="step"></span><progress id="step-bar" max="1" value="0" aria-label="인터뷰 진행 정도"></progress></div>
+      <span id="left"></span>
+    </div>
+    <div class="controls">
+      <div class="switch" role="group" aria-label="대화 방식">
+        <button type="button" id="to-voice">음성</button><button type="button" id="to-text">글</button>
+      </div>
+      <button type="button" class="small" id="pause">잠시 쉬기</button>
+      <button type="button" class="small" id="stop">그만하기</button>
+    </div>
+  </header>
+
+  <main class="talk" id="talk">
+    <h1 class="sr-only">AI 모더레이터와의 인터뷰</h1>
+    <ol class="log" id="log" role="log" aria-live="polite"></ol>
+    <p class="typing" id="typing" role="status" hidden><span class="sr-only">AI 모더레이터가 답을 쓰고 있어요</span><i></i><i></i><i></i></p>
+  </main>
+
+  <footer class="dock" id="dock">
+    <p class="problem" id="problem" role="alert" hidden><span id="problem-text"></span><button type="button" id="retry">다시 시도</button></p>
+    <form class="composer" id="composer" hidden>
+      <label class="sr-only" for="text">답변</label>
+      <textarea id="text" rows="1" maxlength="4000" placeholder="편하게 적어 주세요"></textarea>
+      <button id="send" aria-label="보내기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>
+    </form>
+    <div class="voice" id="voice" hidden>
+      <p class="voice-state" id="voice-state" role="status"></p>
+      <button type="button" class="btn" id="voice-start" hidden>음성으로 이어가기</button>
+      <button type="button" class="small" id="mute" aria-pressed="false" hidden>마이크 끄기</button>
+    </div>
+    <div class="rest" id="rest" hidden>
+      <p><strong>쉬는 중이에요.</strong> 남은 시간도 멈춰 있으니 천천히 돌아오세요.</p>
+      <button type="button" class="btn wide" id="resume">다시 시작</button>
+    </div>
+    <div class="rest" id="ended" hidden>
+      <h2>인터뷰를 마쳤어요. 감사합니다</h2>
+      <p id="ended-reward" hidden></p>
+      <p>이제 창을 닫으셔도 돼요.</p>
+      <p class="ended-more"><button type="button" id="withdraw">참여를 철회하고 내 기록 지우기</button></p>
+    </div>
+  </footer>
+</div>
+
+<dialog class="ask stop" id="stop-dialog" aria-labelledby="stop-title">
+  <form method="dialog">
+    <p id="stop-title">인터뷰를 그만할까요?</p>
+    <button value="keep" class="choice"><strong>여기까지 기록을 남기고 종료</strong>지금까지의 대화가 리서치에 쓰여요.</button>
+    <button value="withdraw" class="choice danger"><strong>참여를 철회하고 내 기록 삭제</strong>대화와 동의 기록을 지우고, 되돌릴 수 없어요.</button>
+    <div class="ask-btns"><button value="">계속 이야기하기</button></div>
+  </form>
+</dialog>
+</body>
+</html>

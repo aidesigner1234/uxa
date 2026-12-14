@@ -1,0 +1,8 @@
+/* 확인 창 (js/common.js의 ask) */
+.ask { margin: auto; border: 0; border-radius: 14px; padding: 24px; width: min(420px, calc(100vw - 32px)); background: #fff; color: var(--ink); box-shadow: 0 20px 60px rgba(0, 0, 0, .3); }
+.ask::backdrop { background: rgba(16, 20, 24, .45); }
+.ask p { font-size: 1.05rem; font-weight: 600; overflow-wrap: anywhere; }
+.ask-btns { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+.ask button { font: inherit; font-weight: 600; min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #8d8d96; background: #fff; color: var(--ink); cursor: pointer; }
+.ask button.ask-ok { background: #c62f2f; border-color: #c62f2f; color: #fff; }
+.ask button:focus-visible { outline: 3px solid #4b4ee8; outline-offset: 2px; }

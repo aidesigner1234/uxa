@@ -1,0 +1,40 @@
+/* 회원 화면 (가입·로그인) */
+:root { --error: #c62f2f; --ok: #14784a; }
+
+.auth { width: 100%; max-width: 448px; margin: 0 auto; padding: 64px 24px 96px; }
+.auth h1 { font-size: 2rem; letter-spacing: -0.03em; }
+.auth-lead { color: var(--ink-2); margin: 4px 0 32px; }
+.auth-form { display: grid; gap: 22px; }
+
+.field label { font-weight: 600; font-size: 0.95rem; }
+.field input:not([type="checkbox"]) {
+  display: block; width: 100%; margin-top: 6px; padding: 12px 14px;
+  font: inherit; color: inherit; background: var(--surface);
+  border: 1px solid #8d8d96; border-radius: 10px;
+}
+.auth :is(input, summary, a, button):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.field input[aria-invalid="true"] { border-color: var(--error); }
+.field-hint { color: var(--ink-2); font-size: 0.88rem; margin-top: 6px; }
+.field-error { color: var(--error); font-size: 0.9rem; margin-top: 6px; }
+.field-error:empty { display: none; }
+
+.rules { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 0.88rem; color: var(--ink-2); }
+.rules li::before { content: "○"; margin-right: 5px; }
+.rules li.met { color: var(--ok); font-weight: 600; }
+.rules li.met::before { content: "✓"; }
+
+.field .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; cursor: pointer; }
+.check input { width: 20px; height: 20px; margin-top: 2px; flex: none; accent-color: var(--accent); }
+.terms { margin: 8px 0 0 30px; font-size: 0.88rem; color: var(--ink-2); }
+.terms summary { cursor: pointer; width: fit-content; }
+.terms dt { font-weight: 600; color: var(--ink); margin-top: 10px; }
+
+.form-error { background: #fdeeee; color: var(--error); border-radius: 10px; padding: 12px 14px; font-size: 0.95rem; }
+.form-error a { font-weight: 700; text-decoration: underline; }
+.auth-submit { border: 0; font-family: inherit; font-size: 1rem; justify-content: center; cursor: pointer; }
+.auth-submit:disabled { background: var(--ink-2); cursor: default; transform: none; }
+.auth-alt { margin-top: 24px; text-align: center; color: var(--ink-2); }
+.auth-alt a { color: var(--accent); font-weight: 600; }
+.auth-alt a:hover { text-decoration: underline; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
